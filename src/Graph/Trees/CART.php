@@ -138,7 +138,7 @@ abstract class CART extends DecisionTree
             }
         }
 
-        if ($bestColumn === null or $bestValue === null or $bestSubsets === null) {
+        if ($bestImpurity === INF) {
             throw new RuntimeException('Could not split dataset.');
         }
 

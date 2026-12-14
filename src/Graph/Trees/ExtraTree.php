@@ -8,7 +8,6 @@ use Rubix\ML\Exceptions\InvalidArgumentException;
 use Rubix\ML\Exceptions\RuntimeException;
 
 use function Rubix\ML\minmax;
-use function is_int;
 use function min;
 use function array_fill;
 use function array_unique;
@@ -125,7 +124,7 @@ abstract class ExtraTree extends DecisionTree
             }
         }
 
-        if (!is_int($bestColumn) or $bestValue === null or $bestGroups === null) {
+        if ($bestImpurity === INF) {
             throw new RuntimeException('Could not split dataset.');
         }
 
